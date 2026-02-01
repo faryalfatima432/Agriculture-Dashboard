@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports - Agriculture Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f4f7f9; }
+    .card { border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); transition: transform 0.3s;}
+    .card:hover { transform: translateY(-5px);}
+    table th, table td { vertical-align: middle; }
+    .status-completed { color: #28a745; font-weight: bold; }
+    .status-pending { color: #ffc107; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container-fluid pt-3">
+    <h3 class="mb-4 d-flex justify-content-between align-items-center">
+      Reports Management
+      <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#reportModal">
+        <i class="fas fa-plus"></i> Add Report
+      </button>
+    </h3>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-3">
+      <div class="col-md-4">
+        <div class="card p-3 text-white bg-primary">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-file-alt me-3 fa-2x"></i>
+            <div>
+              <h5>Total Reports</h5>
+              <h3 id="totalReports">4</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 text-white bg-success">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-check-circle me-3 fa-2x"></i>
+            <div>
+              <h5>Completed</h5>
+              <h3 id="completedReports">2</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 text-white bg-warning">
+          <div class="d-flex align-items-center">
+            <i class="fas fa-hourglass-half me-3 fa-2x"></i>
+            <div>
+              <h5>Pending</h5>
+              <h3 id="pendingReports">2</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="row mb-3">
+      <div class="col-md-6 mb-2">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search reports...">
+      </div>
+      <div class="col-md-3 mb-2">
+        <select id="filterSelect" class="form-select">
+          <option value="">Filter by status</option>
+          <option value="Completed">Completed</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Reports Table -->
+    <div class="card p-3">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle" id="reportsTable">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Date</th>
+              <th>Farmer</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reportsBody">
+            <tr>
+              <td>1</td>
+              <td>Soil Quality Report</td>
+              <td>2026-01-25</td>
+              <td>Ali Khan</td>
+              <td class="status-completed">Completed</td>
+              <td>
+                <button class="btn btn-sm btn-primary editBtn"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-sm btn-danger deleteBtn"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Crop Yield Forecast</td>
+              <td>2026-01-26</td>
+              <td>Sara Ahmed</td>
+              <td class="status-pending">Pending</td>
+              <td>
+                <button class="btn btn-sm btn-primary editBtn"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-sm btn-danger deleteBtn"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Report Modal -->
+  <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="reportForm">
+          <div class="modal-header">
+            <h5 class="modal-title" id="reportModalLabel">Add Report</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="rowIndex">
+            <div class="mb-3">
+              <label class="form-label">Title</label>
+              <input type="text" id="reportTitle" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Date</label>
+              <input type="date" id="reportDate" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Farmer</label>
+              <input type="text" id="reportFarmer" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Status</label>
+              <select id="reportStatus" class="form-select" required>
+                <option value="Completed">Completed</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterSelect = document.getElementById('filterSelect');
+    const tableBody = document.getElementById('reportsBody');
+
+    const totalReports = document.getElementById('totalReports');
+    const completedReports = document.getElementById('completedReports');
+    const pendingReports = document.getElementById('pendingReports');
+
+    const reportForm = document.getElementById('reportForm');
+    const reportModalLabel = document.getElementById('reportModalLabel');
+    const reportTitle = document.getElementById('reportTitle');
+    const reportDate = document.getElementById('reportDate');
+    const reportFarmer = document.getElementById('reportFarmer');
+    const reportStatus = document.getElementById('reportStatus');
+
+    let editingRow = null;
+
+    // Filter
+    searchInput.addEventListener('input', filterTable);
+    filterSelect.addEventListener('change', filterTable);
+
+    function filterTable() {
+      const searchText = searchInput.value.toLowerCase();
+      const filterStatus = filterSelect.value;
+
+      Array.from(tableBody.rows).forEach(row => {
+        const title = row.cells[1].textContent.toLowerCase();
+        const status = row.cells[4].textContent;
+        if ((title.includes(searchText)) && (filterStatus === "" || status === filterStatus)) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
+      });
+    }
+
+    // Add/Edit Report
+    reportForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const title = reportTitle.value;
+      const date = reportDate.value;
+      const farmer = reportFarmer.value;
+      const status = reportStatus.value;
+
+      if(editingRow){
+        editingRow.cells[1].textContent = title;
+        editingRow.cells[2].textContent = date;
+        editingRow.cells[3].textContent = farmer;
+        editingRow.cells[4].textContent = status;
+        editingRow.cells[4].className = status === 'Completed' ? 'status-completed' : 'status-pending';
+        editingRow = null;
+      } else {
+        const row = tableBody.insertRow();
+        row.innerHTML = `
+          <td>${tableBody.rows.length}</td>
+          <td>${title}</td>
+          <td>${date}</td>
+          <td>${farmer}</td>
+          <td class="${status === 'Completed' ? 'status-completed' : 'status-pending'}">${status}</td>
+          <td>
+            <button class="btn btn-sm btn-primary editBtn"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-sm btn-danger deleteBtn"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+      }
+
+      updateCounts();
+      bootstrap.Modal.getInstance(document.getElementById('reportModal')).hide();
+      reportForm.reset();
+    });
+
+    // Edit/Delete buttons
+    tableBody.addEventListener('click', function(e){
+      if(e.target.closest('.editBtn')){
+        editingRow = e.target.closest('tr');
+        reportModalLabel.textContent = 'Edit Report';
+        reportTitle.value = editingRow.cells[1].textContent;
+        reportDate.value = editingRow.cells[2].textContent;
+        reportFarmer.value = editingRow.cells[3].textContent;
+        reportStatus.value = editingRow.cells[4].textContent;
+        new bootstrap.Modal(document.getElementById('reportModal')).show();
+      }
+      if(e.target.closest('.deleteBtn')){
+        if(confirm('Are you sure you want to delete this report?')){
+          e.target.closest('tr').remove();
+          updateCounts();
+        }
+      }
+    });
+
+    function updateCounts(){
+      let total = tableBody.rows.length;
+      let completed = 0;
+      let pending = 0;
+      Array.from(tableBody.rows).forEach(row => {
+        if(row.cells[4].textContent === 'Completed') completed++;
+        else pending++;
+      });
+      totalReports.textContent = total;
+      completedReports.textContent = completed;
+      pendingReports.textContent = pending;
+    }
+
+    updateCounts();
+  </script>
+</body>
+</html>
